@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Studio Ghibli</title>
+    <meta name="description" content="Le formulaire de contact du site.">
+    <link rel="stylesheet" href="./Style/style.css">
+</head>
+
+<body>
+    <header>
+        <nav aria-label="Menu principal">
+            <a href="index.html" class="logo"><img src="./Images/Totoro-Transparent.png" alt="Retour à l'accueil"></a>
+            <div class="liens-header">
+                <a class="nav-link" href="index.html">Accueil</a>
+                <a class="nav-link" href="index.html#top-films">Films</a>
+                <a class="nav-link active" href="Contact.html" aria-current="page">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-contact">
+        <h1>Nous contacter</h1>
+        <p>Une question, une info ou juste envie de parler de votre film Ghibli préféré ? Écrivez-nous.</p>
+
+        <div class="contact-colonnes">
+            <img src="./Images/20140816.ghibliA-1.jpg" alt="Dessin bleu réunissant les personnages du Studio Ghibli autour de Totoro">
+
+
+            <form onsubmit="return false">
+                <label for="prenom">Prénom</label>
+                <input type="text" id="prenom" name="prenom" autocomplete="given-name">
+
+                <label for="nom">Nom</label>
+                <input type="text" id="nom" name="nom" autocomplete="family-name">
+
+                <label for="email">Adresse e-mail (obligatoire)</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="nom@exemple.fr" required>
+
+                <label for="message">Votre message (obligatoire)</label>
+                <textarea id="message" name="message" required></textarea>
+
+                <button type="submit" class="bouton">Envoyer</button>
+                
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Site réalisé par le groupe 16, BUT MMI, IUT de Tarbes</p>
+
+        <nav class="footer-navigation" aria-label="Pied de page">
+            <a href="index.html">Accueil</a>
+            <a href="Contact.html">Contact</a>
+            <a href="Mentions-legales.html">Mentions légales</a>
+            <a href="https://www.ghibli.jp/">Site officiel du studio (en japonais)</a>
+        </nav>
+
+        <p class="copyright">2026 - Projet étudiant sur le Studio Ghibli</p>
+    </footer>
+</body>
+</html>

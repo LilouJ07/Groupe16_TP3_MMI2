@@ -1,0 +1,724 @@
+/* ========== POLICE ========== */
+
+@font-face {
+    font-family: "Lexend";
+    src: url("fonts/lexend-400.woff2") format("woff2");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Lexend";
+    src: url("fonts/lexend-700.woff2") format("woff2");
+    font-weight: 700;
+}
+
+/* ========== BASE ========== */
+/* Couleurs du site : bleu #09628A, vert #93BA50, blanc cassé #FAF8F0 */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-padding-top: 100px; /* pour que le menu fixe ne cache pas les titres */
+}
+
+body {
+    font-family: "Lexend", Arial, sans-serif;
+    line-height: 1.6;
+    color: #222;
+    background-color: #FAF8F0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: #09628A;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.projets-carrousel:focus-visible {
+    outline: 3px solid #222;
+    outline-offset: 2px;
+}
+
+/* ========== MENU ========== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 30px;
+    background-color: #09628A;
+    z-index: 1000;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+}
+
+.liens-header {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 5px 0;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* ========== ACCUEIL : HAUT DE PAGE ========== */
+
+.image-fond {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.texte-nuages {
+    position: fixed;
+    top: 19vw;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 3em;
+    line-height: 1.2;
+    text-shadow: 0 0 8px #09425c;
+    z-index: -1;
+    animation: apparition 1.5s ease-out;
+}
+
+/* Animation : le titre apparaît petit à petit en montant */
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.image-hero {
+    width: 100%;
+    height: auto;
+}
+
+.fond-vert {
+    background-color: #93BA50;
+    padding: 20px;
+}
+
+.fond-vert h2 {
+    text-align: center;
+    font-size: 2em;
+    line-height: 1.3;
+}
+
+/* ========== ACCUEIL : PRÉSENTATION ========== */
+
+.presentation-studio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 0;
+}
+
+.texte-intro {
+    width: 55%;
+}
+
+.texte-intro h2 {
+    text-align: left;
+}
+
+.texte-intro p {
+    margin-top: 15px;
+}
+
+.illustration-studio {
+    width: 40%;
+    border-radius: 8px;
+}
+
+/* ========== ACCUEIL : FRISE ========== */
+
+.timeline-titre {
+    margin: 40px 0 10px;
+}
+
+.box-timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto 60px;
+}
+
+.ligne {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    margin-left: -2px;
+    background-color: #FAF8F0;
+}
+
+.etape {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 30px 0;
+}
+
+.rond {
+    position: absolute;
+    left: 50%;
+    width: 76px;
+    height: 76px;
+    margin-left: -38px;
+    border-radius: 50%;
+    background-color: #09628A;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.box {
+    width: calc(50% - 65px);
+    background-color: #FAF8F0;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.etape.droite .box {
+    margin-left: auto;
+}
+
+.box h3 {
+    margin-bottom: 8px;
+    line-height: 1.3;
+    color: #09628A;
+}
+
+/* ========== ACCUEIL : CARROUSEL ========== */
+
+.projets-carrousel {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    max-width: 1200px;
+    margin: 30px auto 50px;
+    padding-bottom: 15px;
+}
+
+.carrousel-liste {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.carrousel-element {
+    flex: 0 0 260px;
+    scroll-snap-align: start;
+}
+
+.carrousel-element img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* ========== ACCUEIL : PODIUM (liste numérotée) ========== */
+
+.podium {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    max-width: 800px;
+    margin: 30px auto 60px;
+    list-style: none;
+}
+
+.podium li {
+    flex: 1;
+}
+
+/* Dans le HTML l'ordre est 1, 2, 3. Ici on place le 1er au milieu. */
+.podium li:nth-child(1) { order: 2; }
+.podium li:nth-child(2) { order: 1; }
+.podium li:nth-child(3) { order: 3; }
+
+.podium img {
+    width: 130px;
+    height: 190px;
+    object-fit: cover;
+    margin: 0 auto 10px;
+    border-radius: 8px;
+}
+
+.marche {
+    display: block;
+    padding: 10px;
+    text-align: center;
+    background-color: #FAF8F0;
+}
+
+/* Affiche le numéro de la liste en grand */
+.marche::before {
+    content: counter(list-item);
+    display: block;
+    font-size: 2.5em;
+    font-weight: bold;
+    line-height: 1.2;
+    color: #09628A;
+}
+
+.podium li:nth-child(1) .marche { height: 190px; }
+.podium li:nth-child(2) .marche { height: 150px; }
+.podium li:nth-child(3) .marche { height: 120px; }
+
+/* ========== ACCUEIL : TABLEAU ET DOCUMENT ========== */
+
+.tableau-films {
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto 50px;
+    border-collapse: collapse;
+    background-color: #FAF8F0;
+}
+
+.tableau-films caption {
+    margin-bottom: 10px;
+}
+
+.tableau-films th,
+.tableau-films td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+}
+
+.tableau-films thead th {
+    background-color: #09628A;
+    color: white;
+}
+
+.duree {
+    white-space: nowrap;
+}
+
+.telechargement {
+    text-align: center;
+    padding-bottom: 50px;
+}
+
+.telechargement p {
+    margin: 15px 0 20px;
+}
+
+.bouton {
+    display: inline-block;
+    padding: 12px 25px;
+    font-family: inherit;
+    font-size: 1em;
+    color: white;
+    background-color: #09628A;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bouton:hover {
+    background-color: #064863;
+}
+
+/* ========== PAGES FILMS ========== */
+
+.page-film {
+    padding-top: 110px;
+}
+
+.titre-film {
+    padding: 0 20px;
+    font-size: 3em;
+    line-height: 1.2;
+    text-align: center;
+    color: #09628A;
+}
+
+.texte-rouge {
+    color: #A32E2E;
+}
+
+.image-film {
+    width: 70%;
+    max-width: 900px;
+    margin: 25px auto 40px;
+    border-radius: 8px;
+}
+
+.informations-film {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding: 40px 20px;
+    background-color: #b9e2ff;
+}
+
+.fond-vert-clair {
+    background-color: #dbe8c3;
+}
+
+.carte-texte {
+    width: 100%;
+    max-width: 800px;
+    padding: 25px;
+    background-color: #FAF8F0;
+    border-radius: 8px;
+}
+
+.carte-texte h2 {
+    margin-bottom: 10px;
+}
+
+/* Les images de chaque côté des textes */
+.image-gauche,
+.image-droite {
+    position: absolute;
+    top: 40px;
+    width: calc((100% - 800px) / 2 - 50px);
+    max-width: 260px;
+}
+
+.image-gauche { left: 25px; }
+.image-droite { right: 25px; }
+
+/* Fiche technique (liste de description) */
+.fiche-technique {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 8px 20px;
+}
+
+.fiche-technique dt {
+    font-weight: bold;
+}
+
+.video-film,
+.lieux-film {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+.video-film {
+    max-width: 840px;
+    padding-bottom: 0;
+}
+
+.video-film h2,
+.lieux-film h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.video-film iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+}
+
+.video-film p {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.conteneur-lieux {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.carte-lieu img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.carte-lieu h3 {
+    margin: 15px 0 8px;
+    line-height: 1.3;
+}
+
+/* ========== CONTACT ========== */
+
+.page-contact {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 120px 20px 50px;
+}
+
+.page-contact h1,
+.mentions-legales h1 {
+    color: #09628A;
+}
+
+.contact-colonnes {
+    display: flex;
+    align-items: flex-start;
+    gap: 50px;
+    margin-top: 30px;
+}
+
+.contact-colonnes img,
+.contact-colonnes form {
+    width: 50%;
+}
+
+.contact-colonnes img {
+    border-radius: 8px;
+}
+
+form label {
+    display: block;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0 18px;
+    font-family: inherit;
+    font-size: 1em;
+    border: 1px solid #777;
+    border-radius: 8px;
+}
+
+form textarea {
+    height: 170px;
+    resize: vertical;
+}
+
+.note-formulaire {
+    margin-top: 12px;
+    font-size: 0.9em;
+}
+
+/* ========== MENTIONS LÉGALES ========== */
+
+.mentions-legales {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 120px 20px 50px;
+}
+
+.mentions-legales h2 {
+    margin: 30px 0 5px;
+}
+
+.mentions-legales p {
+    margin-bottom: 10px;
+}
+
+.mentions-legales ul {
+    padding-left: 25px;
+}
+
+/* ========== PIED DE PAGE ========== */
+
+.footer {
+    padding: 35px 20px;
+    text-align: center;
+    color: white;
+    background-color: #09425c;
+}
+
+.footer a {
+    color: white;
+}
+
+.footer-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 30px;
+    margin: 20px 0;
+}
+
+.copyright {
+    font-size: 0.85em;
+}
+
+/* ========== TABLETTE ========== */
+
+@media (max-width: 1100px) {
+    /* plus assez de place à côté des textes */
+    .image-gauche,
+    .image-droite {
+        display: none;
+    }
+}
+
+/* ========== TÉLÉPHONE ========== */
+
+@media (max-width: 768px) {
+    header {
+        padding: 10px 20px;
+    }
+
+    .liens-header {
+        gap: 18px;
+    }
+
+    .image-hero {
+        margin-top: 200px;
+    }
+
+    .texte-nuages {
+        top: 150px;
+        font-size: 2.2em;
+    }
+
+    .fond-vert h2 {
+        font-size: 1.6em;
+    }
+
+    .presentation-studio {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .texte-intro,
+    .illustration-studio {
+        width: 100%;
+    }
+
+    /* La frise passe sur une seule colonne */
+    .ligne {
+        left: 30px;
+    }
+
+    .rond {
+        left: 0;
+        width: 60px;
+        height: 60px;
+        margin-left: 0;
+        font-size: 0.95em;
+    }
+
+    .box,
+    .etape.droite .box {
+        width: auto;
+        flex: 1;
+        margin-left: 75px;
+    }
+
+    .carrousel-element {
+        flex-basis: 200px;
+    }
+
+    .carrousel-element img {
+        height: 285px;
+    }
+
+    .podium img {
+        width: 90px;
+        height: 130px;
+    }
+
+    .marche {
+        padding: 8px 4px;
+        font-size: 0.85em;
+    }
+
+    .tableau-films {
+        font-size: 0.85em;
+    }
+
+    .tableau-films th,
+    .tableau-films td {
+        padding: 10px 6px;
+    }
+
+    .page-film {
+        padding-top: 95px;
+    }
+
+    .titre-film {
+        font-size: 2em;
+    }
+
+    .image-film {
+        width: calc(100% - 40px);
+    }
+
+    .fiche-technique {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .fiche-technique dd {
+        margin-bottom: 10px;
+    }
+
+    .conteneur-lieux {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-colonnes {
+        flex-direction: column;
+    }
+
+    .contact-colonnes img,
+    .contact-colonnes form {
+        width: 100%;
+    }
+}
+
+/* Pas d'animation pour les personnes qui l'ont désactivée sur leur appareil */
+@media (prefers-reduced-motion: reduce) {
+    .texte-nuages {
+        animation: none;
+    }
+}
